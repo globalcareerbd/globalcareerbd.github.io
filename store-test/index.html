@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Career — free AI help for jobs abroad — extension</title>
+<meta name="description" content="Free AI agent for Bangladeshis seeking jobs abroad: chat in Bangla or English, ATS CV check, cover letters, and visa-sponsor job routes for UK, Canada, Australia, Germany, Italy, Ireland, New Zealand and more.">
+<meta name="author" content="Akibur Rahman">
+<meta name="theme-color" content="#0f5c3c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Global Career">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b16; --bg2:#0c1327; --panel:#101a33; --line:#24345e;
+  --text:#eef2ff; --muted:#9aa7c7;
+  --gold:#f5c14e; --gold2:#ffd977; --green:#1fbf7a; --green-dim:#0f5c3c; --red:#ff5d5d;
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.backdrop{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(900px 500px at 85% -10%, rgba(245,193,78,.13), transparent 60%),
+  radial-gradient(700px 600px at -10% 30%, rgba(31,191,122,.14), transparent 55%),
+  radial-gradient(500px 500px at 60% 110%, rgba(255,93,93,.08), transparent 60%),
+  linear-gradient(180deg,#070b16 0%,#0a1122 100%)}
+.grid-overlay{position:fixed;inset:0;z-index:-1;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 40%,transparent 100%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:26px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:44px;height:44px;border-radius:14px;display:block;box-shadow:0 6px 24px rgba(31,191,122,.35)}
+.brand-mark svg{display:block;width:100%;height:100%}
+.brand h1{font-family:'Space Grotesk',sans-serif;font-size:20px;letter-spacing:.2px}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.pill{font-size:12px;color:var(--gold);border:1px solid rgba(245,193,78,.4);padding:6px 14px;border-radius:999px;background:rgba(245,193,78,.08);white-space:nowrap}
+.hero{padding:48px 0 26px;text-align:center}
+.hero .bn{font-family:'Noto Serif Bengali',serif;font-size:clamp(18px,3vw,26px);color:var(--gold2);margin-bottom:14px}
+.hero h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,5.4vw,52px);line-height:1.12;letter-spacing:-.5px}
+.hero h2 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:18px auto 0;color:var(--muted);font-size:16px;line-height:1.65}
+.hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.hero-badges span{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(16,26,51,.6)}
+.tabs{display:flex;gap:8px;justify-content:center;margin:34px 0 26px;flex-wrap:wrap}
+@media(max-width:640px){
+  .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:24px -20px 18px;padding:2px 20px 8px;-webkit-overflow-scrolling:touch}
+  .tab-btn{flex:none;padding:10px 16px;font-size:13.5px}
+  .hero{padding:30px 0 18px}
+  .card{padding:18px}
+  .chat-box{min-height:46vh;max-height:58vh}
+  .msg{max-width:94%}
+  .btn{width:100%;justify-content:center}
+  .btn.ghost{width:auto}
+  header{padding:18px 0 6px}
+}
+.tab-btn{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;cursor:pointer;color:var(--muted);
+  background:transparent;border:1px solid var(--line);padding:12px 22px;border-radius:999px;transition:.2s}
+.tab-btn:hover{color:var(--text);border-color:#33477f}
+.tab-btn.active{color:#081018;background:linear-gradient(90deg,var(--gold),var(--gold2));border-color:transparent;box-shadow:0 6px 22px rgba(245,193,78,.3)}
+.panel{display:none;animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:linear-gradient(180deg,var(--panel),rgba(16,26,51,.7));border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:22px}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:19px;margin-bottom:6px}
+.card .sub{color:var(--muted);font-size:13.5px;margin-bottom:18px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:600;color:#c6d0ea;margin:16px 0 7px}
+label .opt{color:var(--muted);font-weight:400}
+textarea,input[type=text],select{width:100%;background:#0a1226;border:1px solid var(--line);border-radius:12px;color:var(--text);
+  font-family:'Inter',sans-serif;font-size:14px;line-height:1.55;padding:13px 14px;resize:vertical;transition:border-color .15s}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:120px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15.5px;
+  color:#081018;background:linear-gradient(90deg,var(--gold),var(--gold2));padding:14px 30px;border-radius:14px;margin-top:20px;transition:.2s;
+  box-shadow:0 8px 26px rgba(245,193,78,.28)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(245,193,78,.38)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid rgba(245,193,78,.45);box-shadow:none;padding:9px 18px;font-size:13.5px;margin-top:0}
+.spin{width:16px;height:16px;border:2.5px solid rgba(8,16,24,.25);border-top-color:#081018;border-radius:50%;animation:sp .7s linear infinite;display:none}
+.btn.loading .spin{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hint{font-size:12px;color:var(--muted);margin-top:12px}
+.error-box{display:none;margin-top:16px;background:rgba(255,93,93,.1);border:1px solid rgba(255,93,93,.4);color:#ffb4b4;font-size:13.5px;padding:12px 16px;border-radius:12px;line-height:1.5}
+.result{display:none;margin-top:24px}
+.result.show{display:block;animation:fade .4s ease}
+.score-wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700}
+.ring .num small{display:block;font-size:11px;color:var(--muted);font-weight:500;text-align:center}
+.score-note{flex:1;min-width:220px;color:var(--muted);font-size:14px;line-height:1.6}
+.res-block{margin-top:20px}
+.res-block h4{font-family:'Space Grotesk',sans-serif;font-size:15.5px;color:var(--gold2);margin-bottom:10px}
+.res-block ul{list-style:none}
+.res-block li{position:relative;padding:10px 14px 10px 34px;font-size:14px;line-height:1.55;color:#dbe3f8;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.res-block li::before{content:"";position:absolute;left:14px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.res-block li.warn::before{background:var(--red)}
+.letter-box{background:#0a1226;border:1px solid var(--line);border-radius:14px;padding:22px;font-size:14.5px;line-height:1.75;white-space:pre-wrap;color:#e6ecff}
+.toolbar{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
+.country{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:14px;padding:18px}
+.country h5{font-family:'Space Grotesk',sans-serif;font-size:15.5px;margin-bottom:4px}
+.country .note{font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.country a{display:block;font-size:13px;color:#8fc7ff;text-decoration:none;padding:7px 0;border-top:1px dashed #22315a}
+.country a:hover{color:var(--gold2)}
+.country a span{color:var(--muted);font-size:11.5px;display:block}
+.query-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0a1226;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:13px;color:#cfe0ff}
+.query-chip button{flex:none}
+
+/* ---------- chat ---------- */
+.chat-box{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;min-height:340px;max-height:56vh;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;padding:12px 16px;border-radius:14px;font-size:14.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,#1d3160,#27428a);border:1px solid #33509e;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:#0d1730;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.bot strong{color:var(--gold2)}
+.msg.bot .src{display:block;margin-top:8px;font-size:12.5px;color:#8fc7ff}
+.msg.status{align-self:flex-start;background:transparent;border:none;color:var(--muted);font-size:13px;padding:4px 8px;font-style:italic}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{font-size:12.5px;cursor:pointer;color:#cfe0ff;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:7px 14px;transition:.15s}
+.chip:hover{border-color:var(--gold);color:var(--gold2)}
+.chat-input{display:flex;gap:10px;margin-top:14px;align-items:flex-end}
+.chat-input textarea{flex:1;min-height:52px;max-height:160px;resize:none}
+.icon-btn{flex:none;width:52px;height:52px;border-radius:14px;border:1px solid var(--line);background:#0d1730;color:var(--text);font-size:20px;cursor:pointer;transition:.15s}
+.icon-btn:hover{border-color:var(--gold)}
+.icon-btn.rec{border-color:var(--red);color:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,93,93,.35)}50%{box-shadow:0 0 0 8px rgba(255,93,93,0)}}
+.send-btn{flex:none;height:52px;padding:0 22px;margin-top:0;border-radius:14px}
+.voice-toggle{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-top:8px}
+.voice-toggle button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 10px;font-size:11.5px;cursor:pointer}
+.voice-toggle button.on{color:var(--gold);border-color:var(--gold)}
+
+.pro-strip{margin:44px 0 26px;border-radius:var(--radius);padding:26px;text-align:center;background:linear-gradient(120deg,rgba(31,191,122,.12),rgba(245,193,78,.1));border:1px solid rgba(245,193,78,.3)}
+.pro-strip h3{font-family:'Space Grotesk',sans-serif;font-size:20px;margin-bottom:8px}
+.pro-strip p{color:var(--muted);font-size:14px;max-width:600px;margin:0 auto;line-height:1.6}
+footer{padding:30px 0 46px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
+footer a{color:#8fc7ff;text-decoration:none}
+body{width:410px;min-height:600px;max-height:600px;overflow-y:auto}.wrap{padding:0 14px}.hero{padding:22px 0 12px}
+</style>
+</head>
+<body>
+<div class="backdrop"></div>
+<div class="grid-overlay"></div>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <div class="brand-mark" aria-label="Global Career logo"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f5c3c"/><stop offset="1" stop-color="#1fbf7a"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg-bg)"/><path d="M 102 358 A 220 220 0 0 1 410 205" stroke="#f5c14e" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="102" cy="358" r="28" fill="#f5c14e"/><path d="M 299 164 L 449 123 L 350 244 L 333 196 Z" fill="#eef2ff"/><path d="M 333 196 L 449 123 L 363 213 Z" fill="#c7d2f0"/></svg></div>
+    <h1>Global Career<small>free AI agent for jobs abroad</small></h1>
+  </div>
+  <span class="pill">Free forever</span> <a href="https://globalcareerbd.github.io/" target="_blank" rel="noopener" style="font-size:12px;color:var(--gold)">Full site ↗</a>
+</header>
+
+<section class="hero">
+  <div class="bn">বিদেশে চাকরির পথে তোমার AI সঙ্গী</div>
+  <h2>Talk to it like a friend.<br>Get hired with <em>visa sponsorship</em>.</h2>
+  <p>Chat in Bangla, English or any language — by voice or text. It checks your CV like an ATS, writes your cover letters and job documents, and shows you only official sponsor routes. No agents. No fees. No signup.</p>
+  <div class="hero-badges">
+    <span>🎙 Voice + text, বাংলা + English</span>
+    <span>✓ ATS CV score</span>
+    <span>✓ Official sponsor lists only</span>
+    <span>✓ Nothing stored</span>
+  </div>
+</section>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="agent">🤖 Agent Chat</button>
+  <button class="tab-btn" data-tab="cv">📄 CV / ATS Check</button>
+  <button class="tab-btn" data-tab="letter">✉️ Cover Letter</button>
+  <button class="tab-btn" data-tab="sponsor">🌍 Sponsored Job Finder</button>
+</nav>
+
+<!-- ================= AGENT CHAT ================= -->
+<section class="panel active" id="tab-agent">
+  <div class="card">
+    <h3>Your agent — tell it what you need</h3>
+    <p class="sub">Paste your CV, describe the job you want, or just ask anything about working abroad. It replies in your language and produces complete, ready-to-use documents.</p>
+    <div class="chat-box" id="chat-box"></div>
+    <div class="chips">
+      <button class="chip" data-q="আমার CV টা চেক করো — score দাও আর ঠিক করার কথা বলো">📄 আমার CV চেক করো</button>
+      <button class="chip" data-q="Write a cover letter for me. I will paste my CV and the job ad.">✉️ Write my cover letter</button>
+      <button class="chip" data-q="Which countries can sponsor my work visa? I am Bangladeshi.">🌍 কোন দেশে sponsor পাবো?</button>
+      <button class="chip" data-q="Prepare me for a job interview — ask me the likely questions one by one.">🎯 Interview practice</button>
+    </div>
+    <div class="chat-input">
+      <textarea id="chat-text" placeholder="এখানে লিখুন বা 🎙 চাপুন… (type or press the mic)"></textarea>
+      <button class="icon-btn" id="mic-btn" title="Voice input" style="display:none">🎙</button>
+      <button class="btn send-btn" id="chat-send">Send</button>
+    </div>
+    <div class="voice-toggle" id="voice-toggle" style="display:none">
+      Voice language:
+      <button id="vlang-bn" class="on">বাংলা</button>
+      <button id="vlang-en">English</button>
+    </div>
+    <p class="hint">Your conversation stays in this browser tab and goes only to the free AI model to generate replies. We don't store it. The agent never asks for money, passwords or documents — if anyone does in its name, it's a scam.</p>
+  </div>
+</section>
+
+<!-- ================= CV CHECK ================= -->
+<section class="panel" id="tab-cv">
+  <div class="card">
+    <h3>Check your CV like an ATS does</h3>
+    <p class="sub">Paste your CV text below. Add the job advertisement for a match score against that exact role. You will get a score, the problems, the missing keywords and quick fixes.</p>
+    <label for="cv-text">Your CV <span class="opt">(paste the text — Word/PDF থেকে কপি করুন)</span></label>
+    <textarea id="cv-text" placeholder="Paste your full CV text here…"></textarea>
+    <label for="cv-job">Job advertisement <span class="opt">(optional — paste it for a role-match score)</span></label>
+    <textarea id="cv-job" placeholder="Paste the job ad here (optional)…"></textarea>
+    <button class="btn" id="cv-btn"><span class="spin"></span><span class="lbl">Check my CV</span></button>
+    <div class="error-box" id="cv-error"></div>
+    <p class="hint">Your text goes only to the AI model for this one check. We don't store it, and there is no account.</p>
+
+    <div class="result" id="cv-result">
+      <div class="score-wrap">
+        <div class="ring">
+          <svg width="118" height="118">
+            <circle cx="59" cy="59" r="50" fill="none" stroke="#1c2a4d" stroke-width="10"/>
+            <circle id="ring-fg" cx="59" cy="59" r="50" fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/>
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5c14e"/><stop offset="100%" stop-color="#1fbf7a"/></linearGradient></defs>
+          </svg>
+          <div class="num"><div><span id="score-num">0</span><small>ATS score<br>/ 100</small></div></div>
+        </div>
+        <div class="score-note" id="cv-summary"></div>
+      </div>
+      <div class="res-block" id="cv-issues-block"><h4>⚠ Biggest problems</h4><ul id="cv-issues"></ul></div>
+      <div class="res-block" id="cv-keywords-block"><h4>🔑 Missing keywords</h4><ul id="cv-keywords"></ul></div>
+      <div class="res-block" id="cv-wins-block"><h4>⚡ Quick wins</h4><ul id="cv-wins"></ul></div>
+      <div class="res-block" id="cv-rewrite-block"><h4>✏️ Example rewrites</h4><ul id="cv-rewrites"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COVER LETTER ================= -->
+<section class="panel" id="tab-letter">
+  <div class="card">
+    <h3>Cover letter that sounds like you wrote it</h3>
+    <p class="sub">Paste your CV and the job advertisement. The letter uses your real experience only — no invented claims, no AI-sounding phrases.</p>
+    <div class="row2">
+      <div>
+        <label for="cl-name">Your name</label>
+        <input type="text" id="cl-name" placeholder="e.g. Akibur Rahman">
+      </div>
+      <div>
+        <label for="cl-role">Role & company <span class="opt">(optional)</span></label>
+        <input type="text" id="cl-role" placeholder="e.g. Warehouse Coordinator, DHL">
+      </div>
+    </div>
+    <label for="cl-cv">Your CV</label>
+    <textarea id="cl-cv" placeholder="Paste your CV text here…"></textarea>
+    <label for="cl-job">Job advertisement</label>
+    <textarea id="cl-job" placeholder="Paste the job ad here…"></textarea>
+    <button class="btn" id="cl-btn"><span class="spin"></span><span class="lbl">Write my cover letter</span></button>
+    <div class="error-box" id="cl-error"></div>
+
+    <div class="result" id="cl-result">
+      <div class="letter-box" id="cl-output"></div>
+      <div class="toolbar"><button class="btn ghost" id="cl-copy">Copy letter</button></div>
+      <p class="hint">Read it once before sending. Change one or two lines into your own words — that is what makes it truly yours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPONSOR FINDER ================= -->
+<section class="panel" id="tab-sponsor">
+  <div class="card">
+    <h3>Find employers who actually sponsor work visas</h3>
+    <p class="sub">Pick a country and your type of work. We show only official government sponsor lists and portals — plus ready-made search strings that surface sponsoring employers. Then get a personal action plan from the AI.</p>
+    <div class="row2">
+      <div>
+        <label for="sp-country">Target country</label>
+        <select id="sp-country"></select>
+      </div>
+      <div>
+        <label for="sp-role">Your work <span class="opt">(e.g. warehouse, cook, nurse, driver, IT)</span></label>
+        <input type="text" id="sp-role" placeholder="e.g. warehouse worker">
+      </div>
+    </div>
+    <div class="country-grid" id="country-card"></div>
+    <div class="res-block" id="query-block" style="margin-top:22px">
+      <h4>🔎 Ready-made search strings <span style="color:var(--muted);font-weight:400;font-size:12px">(copy into Google or LinkedIn Jobs)</span></h4>
+      <div id="query-list"></div>
+    </div>
+    <button class="btn" id="sp-btn"><span class="spin"></span><span class="lbl">Get my personal action plan</span></button>
+    <div class="error-box" id="sp-error"></div>
+    <div class="result" id="sp-result">
+      <div class="letter-box" id="sp-output"></div>
+      <div class="toolbar"><button class="btn ghost" id="sp-copy">Copy plan</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="pro-strip">
+  <h3>Free for job seekers. Always.</h3>
+  <p>Today everything is free. Later, employers may pay us when they hire through Global Career, and members who get a job can leave a voluntary thank-you if they want — never a condition, never a fee to get a job. In the UK and under ILO rules, charging job seekers for finding them work is illegal, and we built the model around that from day one.</p>
+</div>
+
+<footer>
+  <p>Global Career · free forever for job seekers · made for the Bangladeshi community worldwide 🇧🇩</p>
+  <p>AI can make mistakes — always confirm visa rules on the official government sites linked above. This is a software tool, not a recruitment agency, and it never takes money from job seekers.</p>
+  <p><a href="#" id="terms-link" rel="nofollow">Terms of Use</a> · <a href="#" id="privacy-link" rel="nofollow">Privacy</a></p>
+  <p style="margin-top:10px;color:#7c8ab0">© 2026 <strong style="color:#aebadd">Akibur Rahman</strong>. All rights reserved.<br>Designed, built and owned by Akibur Rahman (<span style="font-family:'Noto Serif Bengali',serif">আকিবুর রহমান</span>). The Global Career name, logo and this software may not be copied, resold or claimed by anyone else.</p>
+</footer>
+
+<div id="legal-modal" style="display:none;position:fixed;inset:0;z-index:50;background:rgba(4,8,18,.8);backdrop-filter:blur(6px);padding:20px;overflow-y:auto">
+  <div style="max-width:640px;margin:40px auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;position:relative">
+    <button id="legal-close" class="btn ghost" style="position:absolute;top:14px;right:14px">✕</button>
+    <h3 id="legal-title" style="font-family:'Space Grotesk',sans-serif;margin-bottom:14px"></h3>
+    <div id="legal-body" style="font-size:13.5px;line-height:1.75;color:#c6d0ea"></div>
+  </div>
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
