@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Global Career",
+  "version": "1.0.1",
+  "description": "Free AI agent for jobs abroad: Bangla/English chat, ATS CV check, cover letters, visa-sponsor job finder. Free forever for job seekers.",
+  "author": "Akibur Rahman",
+  "homepage_url": "https://globalcareerbd.github.io/",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Global Career"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "192": "icons/icon-192.png",
+    "512": "icons/icon-512.png"
+  },
+  "host_permissions": [
+    "https://text.pollinations.ai/",
+    "https://fonts.googleapis.com/",
+    "https://fonts.gstatic.com/"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "global-career@akibur-rahman",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

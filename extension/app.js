@@ -1,4 +1,3 @@
-
 /* ================= tabs ================= */
 document.querySelectorAll('.tab-btn').forEach(b=>{
   b.addEventListener('click',()=>{
@@ -371,3 +370,78 @@ document.getElementById('sp-copy').addEventListener('click', ()=>{
     const b=document.getElementById('sp-copy'); b.textContent='Copied ✓'; setTimeout(()=>b.textContent='Copy plan',1800);
   });
 });
+;
+/* ============ file upload: read in browser only, never stored ============ */
+const MAX_FILES = 4, MAX_CHARS = 22000;
+const cvFilesInput = document.getElementById('cv-files');
+const uploadBtn = document.getElementById('upload-btn');
+const fileChips = document.getElementById('file-chips');
+let extractedDocs = [];
+uploadBtn.addEventListener('click', ()=>cvFilesInput.click());
+cvFilesInput.addEventListener('change', async ()=>{
+  const room = MAX_FILES - extractedDocs.length;
+  const files = Array.from(cvFilesInput.files||[]).slice(0, Math.max(room,0));
+  cvFilesInput.value='';
+  if(!files.length) return;
+  for(const f of files){
+    if(extractedDocs.some(d=>d.name===f.name && d.size===f.size)) continue; // ignore duplicate selects
+    const chip = document.createElement('div'); chip.className='file-chip';
+    chip.innerHTML = '<span class="nm">📄 '+esc(f.name)+'</span><span class="st">reading… পড়া হচ্ছে…</span><button type="button" class="rm" title="Remove" style="background:none;border:none;color:#ff7a7a;cursor:pointer;font-size:13px">✕</button>';
+    fileChips.appendChild(chip);
+    const doc = {name:f.name, size:f.size, text:null, chip};
+    extractedDocs.push(doc);
+    chip.querySelector('.rm').addEventListener('click', ()=>{ extractedDocs = extractedDocs.filter(d=>d!==doc); chip.remove(); applyExtracted(); });
+    try{
+      const text = await extractText(f);
+      const clean = (text||'').trim();
+      if(!clean) throw new Error('empty');
+      doc.text = clean;
+      chip.querySelector('.st').innerHTML = '<span class="ok">✓ '+clean.length.toLocaleString()+' chars</span>';
+    }catch(e){
+      chip.querySelector('.st').innerHTML = '<span class="bad">✕ পড়া যায়নি / could not read</span>';
+      extractedDocs = extractedDocs.filter(d=>d!==doc); // failed file does not count toward the limit
+    }
+    applyExtracted();
+  }
+});
+function applyExtracted(){
+  const ready = extractedDocs.filter(d=>d.text);
+  if(!ready.length){ return; }
+  let combined = ready.map((d,i)=> (ready.length>1 ? ('--- FILE '+(i+1)+': '+d.name+' ---\n') : '') + d.text).join('\n\n');
+  if(combined.length > MAX_CHARS) combined = combined.slice(0, MAX_CHARS) + '\n[… long files trimmed]';
+  document.getElementById('cv-text').value = combined;
+}
+function loadScript(src){ return new Promise((res,rej)=>{ const sc=document.createElement('script'); sc.src=src; sc.onload=res; sc.onerror=()=>rej(new Error('load failed')); document.head.appendChild(sc); }); }
+async function extractText(f){
+  const ext = (f.name.split('.').pop()||'').toLowerCase();
+  if(ext==='txt') return await f.text();
+  if(ext==='pdf') return await extractPdfText(f);
+  if(ext==='docx') return await extractDocxText(f);
+  if(ext==='png'||ext==='jpg'||ext==='jpeg') return await extractImageText(f);
+  throw new Error('unsupported');
+}
+async function extractPdfText(f){
+  if(!window.pdfjsLib){
+    await loadScript('libs/pdf.min.js');
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'libs/pdf.worker.min.js';
+  }
+  const buf = await f.arrayBuffer();
+  const pdf = await window.pdfjsLib.getDocument({data:buf}).promise;
+  let out='';
+  const pages = Math.min(pdf.numPages, 15);
+  for(let pn=1; pn<=pages; pn++){
+    const page = await pdf.getPage(pn);
+    const tc = await page.getTextContent();
+    out += tc.items.map(it=>it.str).join(' ') + '\n';
+  }
+  return out;
+}
+async function extractDocxText(f){
+  if(!window.mammoth) await loadScript('libs/mammoth.browser.min.js');
+  const buf = await f.arrayBuffer();
+  const res = await window.mammoth.extractRawText({arrayBuffer:buf});
+  return res.value || '';
+}
+async function extractImageText(f){
+  throw new Error('image OCR is only on the website');
+}

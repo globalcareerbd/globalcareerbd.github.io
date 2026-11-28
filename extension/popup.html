@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Global Career — free AI help for jobs abroad — extension</title>
+<title>Global Career — free AI help for jobs abroad</title>
 <meta name="description" content="Free AI agent for Bangladeshis seeking jobs abroad: chat in Bangla or English, ATS CV check, cover letters, and visa-sponsor job routes for UK, Canada, Australia, Germany, Italy, Ireland, New Zealand and more.">
 <meta name="author" content="Akibur Rahman">
 <meta name="theme-color" content="#0f5c3c">
@@ -145,6 +145,13 @@ textarea{min-height:120px}
 .pro-strip p{color:var(--muted);font-size:14px;max-width:600px;margin:0 auto;line-height:1.6}
 footer{padding:30px 0 46px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
 footer a{color:#8fc7ff;text-decoration:none}
+
+.upload-zone{margin:16px 0 6px}
+.btn.ghost{background:transparent;border:1px dashed var(--gold);color:var(--gold);width:auto;padding:10px 18px;font-size:14px}
+.file-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.file-chip{background:#0a1226;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;display:flex;gap:8px;align-items:center;max-width:100%}
+.file-chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.file-chip .ok{color:#1fbf7a}.file-chip .bad{color:#ff7a7a}
 body{width:410px;min-height:600px;max-height:600px;overflow-y:auto}.wrap{padding:0 14px}.hero{padding:22px 0 12px}
 </style>
 </head>
@@ -158,7 +165,7 @@ body{width:410px;min-height:600px;max-height:600px;overflow-y:auto}.wrap{padding
     <div class="brand-mark" aria-label="Global Career logo"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f5c3c"/><stop offset="1" stop-color="#1fbf7a"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg-bg)"/><path d="M 102 358 A 220 220 0 0 1 410 205" stroke="#f5c14e" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="102" cy="358" r="28" fill="#f5c14e"/><path d="M 299 164 L 449 123 L 350 244 L 333 196 Z" fill="#eef2ff"/><path d="M 333 196 L 449 123 L 363 213 Z" fill="#c7d2f0"/></svg></div>
     <h1>Global Career<small>free AI agent for jobs abroad</small></h1>
   </div>
-  <span class="pill">Free forever</span> <a href="https://globalcareerbd.github.io/" target="_blank" rel="noopener" style="font-size:12px;color:var(--gold)">Full site ↗</a>
+  <span class="pill">100% free — always free for job seekers</span>
 </header>
 
 <section class="hero">
@@ -211,6 +218,12 @@ body{width:410px;min-height:600px;max-height:600px;overflow-y:auto}.wrap{padding
   <div class="card">
     <h3>Check your CV like an ATS does</h3>
     <p class="sub">Paste your CV text below. Add the job advertisement for a match score against that exact role. You will get a score, the problems, the missing keywords and quick fixes.</p>
+<div class="upload-zone">
+      <input type="file" id="cv-files" accept=".pdf,.docx,.txt" multiple hidden>
+      <button type="button" class="btn ghost" id="upload-btn">📎 Upload files / ফাইল আপলোড</button>
+      <p class="hint">CV, cover letter, certificates — PDF, DOCX বা text. একসাথে সর্বোচ্চ ৪টি ফাইল। ছবি (JPG/PNG) OCR শুধু ওয়েবসাইটে: globalcareerbd.github.io ফাইল আপনার ব্রাউজারেই পড়া হয়, কোনো সার্ভারে জমা হয় না।<br>Up to 4 files at once. Files are read only in your browser — nothing is uploaded or stored anywhere. Image (JPG/PNG) OCR is on the website: globalcareerbd.github.io</p>
+      <div class="file-chips" id="file-chips"></div>
+    </div>
     <label for="cv-text">Your CV <span class="opt">(paste the text — Word/PDF থেকে কপি করুন)</span></label>
     <textarea id="cv-text" placeholder="Paste your full CV text here…"></textarea>
     <label for="cv-job">Job advertisement <span class="opt">(optional — paste it for a role-match score)</span></label>
@@ -305,6 +318,7 @@ body{width:410px;min-height:600px;max-height:600px;overflow-y:auto}.wrap{padding
 
 <footer>
   <p>Global Career · free forever for job seekers · made for the Bangladeshi community worldwide 🇧🇩</p>
+  <p><strong>Made by Akibur Rahman</strong></p>
   <p>AI can make mistakes — always confirm visa rules on the official government sites linked above. This is a software tool, not a recruitment agency, and it never takes money from job seekers.</p>
   <p><a href="#" id="terms-link" rel="nofollow">Terms of Use</a> · <a href="#" id="privacy-link" rel="nofollow">Privacy</a></p>
   <p style="margin-top:10px;color:#7c8ab0">© 2026 <strong style="color:#aebadd">Akibur Rahman</strong>. All rights reserved.<br>Designed, built and owned by Akibur Rahman (<span style="font-family:'Noto Serif Bengali',serif">আকিবুর রহমান</span>). The Global Career name, logo and this software may not be copied, resold or claimed by anyone else.</p>
@@ -318,6 +332,8 @@ body{width:410px;min-height:600px;max-height:600px;overflow-y:auto}.wrap{padding
   </div>
 </div>
 </div>
+
+
 
 <script src="app.js"></script>
 </body>
