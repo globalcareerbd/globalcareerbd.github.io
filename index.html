@@ -200,6 +200,16 @@ footer a{color:#8fc7ff;text-decoration:none}
 .file-chip{background:#0a1226;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;display:flex;gap:8px;align-items:center;max-width:100%}
 .file-chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
 .file-chip .ok{color:#1fbf7a}.file-chip .bad{color:#ff7a7a}
+/* Global Career: the chat send button is 296px wide and pushes the page to 445px at 390px.
+   Append to the end of the main stylesheet. */
+html, body { overflow-x: hidden; }
+.chat-input { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.chat-input #chat-text { flex: 1 1 auto; min-width: 0; width: auto; }
+.chat-input .send-btn { flex: 0 0 auto; width: auto; min-width: 0; max-width: 100%; }
+@media (max-width: 640px) {
+  .card { box-sizing: border-box; max-width: 100%; }
+  nav.tabs { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
 </style>
 </head>
 <body>
